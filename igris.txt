@@ -1,0 +1,239 @@
+import torch
+import numpy as np
+from transformers import pipeline, GPT2LMHeadModel, GPT2Tokenizer, T5ForConditionalGeneration, T5Tokenizer
+import cv2
+import gym
+import random
+import clip
+import speech_recognition as sr
+import pyttsx3
+from sklearn.ensemble import RandomForestClassifier
+import time
+from transformers import BertForSequenceClassification, BertTokenizer
+from collections import deque
+import networkx as nx # For Graph Neural Networks (GNN)
+from PIL import Image
+import face_recognition
+
+# Emotional Intelligence (Sentiment Analysis)
+class SentimentAnalysis:
+    def __init__(self):
+        self.sentiment_pipeline = pipeline("sentiment-analysis")
+
+    def analyze_sentiment(self, text):
+        result = self.sentiment_pipeline(text)
+        return result[0] # returns 'label' and 'score'
+
+# Voice Synthesis (Text-to-Speech)
+class TextToSpeech:
+    def __init__(self):
+        self.engine = pyttsx3.init()
+
+    def speak(self, text):
+        self.engine.say(text)
+        self.engine.runAndWait()
+
+# Emotion Recognition from Facial Expressions
+class EmotionRecognition:
+    def __init__(self):
+        self.model = "Pretrained emotion recognition model"
+
+    def recognize_emotion(self, image):
+        # Placeholder for emotion recognition logic
+        return "Happy" # Example output
+
+# Multimodal Interaction (Text, Image, Speech)
+class MultimodalInteraction:
+    def __init__(self):
+        self.text_pipeline = pipeline("text-classification")
+        self.image_recognizer = "Pretrained Image Recognition Model"
+        self.speech_recognizer = sr.Recognizer()
+
+    def process_input(self, text=None, image=None, speech=None):
+        response = ""
+        if text:
+            response += f"Text input processed: {text}\n"
+        if image:
+            response += f"Image input processed: {image}\n"
+        if speech:
+            response += f"Speech input processed: {speech}\n"
+        return response
+
+# Time-Series Forecasting
+class TimeSeriesForecasting:
+    def __init__(self):
+        self.model = "Pretrained Time-Series Model"
+
+    def forecast(self, historical_data):
+        # Placeholder logic for forecasting
+        return "Forecasted value: 120"
+
+# Knowledge Graph Integration
+class KnowledgeGraph:
+    def __init__(self):
+        self.graph = nx.Graph()
+
+    def add_entity(self, entity, attributes):
+        self.graph.add_node(entity, **attributes)
+
+    def query_entity(self, entity):
+        return self.graph.nodes[entity] if entity in self.graph else None
+
+# Path Planning for Robotics
+class PathPlanning:
+    def __init__(self):
+        self.robot_model = "Pretrained Robot Model"
+
+    def plan_path(self, start, goal):
+        # Simple path planning logic (A* or Dijkstra's algorithm)
+        return "Planned path from start to goal."
+
+# Style Transfer (Artistic Transformation)
+class StyleTransfer:
+    def __init__(self):
+        self.model = "Pretrained Style Transfer Model"
+
+    def apply_style(self, image, style_image):
+        # Placeholder for actual style transfer logic
+        return "Stylized image"
+
+# Interactive Chatbots (Conversational Agents)
+class InteractiveChatbot:
+    def __init__(self):
+        self.history = []
+
+    def chat(self, input_text):
+        self.history.append(input_text)
+        response = f"Chatbot responding to: {input_text}"
+        return response
+
+# Gesture Recognition (Body Language Analysis)
+class GestureRecognition:
+    def __init__(self):
+        self.model = "Pretrained Gesture Recognition Model"
+
+    def recognize_gesture(self, image):
+        # Placeholder for gesture recognition logic
+        return "Gesture recognized: Thumbs up"
+
+# Code Generation and Debugging
+class CodeGeneration:
+    def __init__(self):
+        self.model = "Pretrained Code Generation Model"
+
+    def generate_code(self, description):
+        # Placeholder for code generation logic
+        return f"Generated code for: {description}"
+
+    def debug_code(self, code):
+        # Placeholder for debugging code logic
+        return "No errors found in code."
+
+# Visual Question Answering (VQA)
+class VisualQuestionAnswering:
+    def __init__(self):
+        self.model = "Pretrained VQA Model"
+
+    def answer_question(self, image, question):
+        # Placeholder for VQA logic
+        return "The car is red."
+
+# Main AI System with New Functionalities
+class EnhancedAI:
+    def __init__(self):
+        self.sentiment_analyzer = SentimentAnalysis()
+        self.text_to_speech = TextToSpeech()
+        self.emotion_recognizer = EmotionRecognition()
+        self.multimodal_interaction = MultimodalInteraction()
+        self.forecaster = TimeSeriesForecasting()
+        self.knowledge_graph = KnowledgeGraph()
+        self.path_planner = PathPlanning()
+        self.style_transfer = StyleTransfer()
+        self.chatbot = InteractiveChatbot()
+        self.gesture_recognizer = GestureRecognition()
+        self.code_generator = CodeGeneration()
+        self.vqa_system = VisualQuestionAnswering()
+
+    def analyze_sentiment(self, text):
+        return self.sentiment_analyzer.analyze_sentiment(text)
+
+    def speak(self, text):
+        self.text_to_speech.speak(text)
+
+    def recognize_emotion(self, image):
+        return self.emotion_recognizer.recognize_emotion(image)
+
+    def process_multimodal_input(self, text=None, image=None, speech=None):
+        return self.multimodal_interaction.process_input(text, image, speech)
+
+    def forecast(self, historical_data):
+        return self.forecaster.forecast(historical_data)
+
+    def add_to_knowledge_graph(self, entity, attributes):
+        self.knowledge_graph.add_entity(entity, attributes)
+
+    def plan_robot_path(self, start, goal):
+        return self.path_planner.plan_path(start, goal)
+
+    def apply_artistic_style(self, image, style_image):
+        return self.style_transfer.apply_style(image, style_image)
+
+    def chat(self, input_text):
+        return self.chatbot.chat(input_text)
+
+    def recognize_gesture(self, image):
+        return self.gesture_recognizer.recognize_gesture(image)
+
+    def generate_code(self, description):
+        return self.code_generator.generate_code(description)
+
+    def debug_code(self, code):
+        return self.code_generator.debug_code(code)
+
+    def answer_image_question(self, image, question):
+        return self.vqa_system.answer_question(image, question)
+
+# Example usage
+if __name__ == "__main__":
+    enhanced_ai = EnhancedAI()
+
+    # Analyze sentiment
+    print(enhanced_ai.analyze_sentiment("I love this!"))
+
+    # Speak out loud
+    enhanced_ai.speak("Hello, how are you?")
+
+    # Recognize emotion in an image
+    image = Image.open("face_image.jpg")
+    print(enhanced_ai.recognize_emotion(image))
+
+    # Process multimodal input
+    print(enhanced_ai.process_multimodal_input(text="Hello", image=image))
+
+    # Time-series forecasting
+    print(enhanced_ai.forecast(np.random.rand(100)))
+
+    # Knowledge Graph
+    enhanced_ai.add_to_knowledge_graph("AI", {"field": "Artificial Intelligence", "applications": "Robotics, NLP"})
+    print(enhanced_ai.knowledge_graph.query_entity("AI"))
+
+    # Plan robot path
+    print(enhanced_ai.plan_robot_path("start", "goal"))
+
+    # Apply style transfer
+    print(enhanced_ai.apply_artistic_style(image, "style_image.jpg"))
+
+    # Chatbot interaction
+    print(enhanced_ai.chat("Hello!"))
+
+    # Gesture recognition
+    print(enhanced_ai.recognize_gesture(image))
+
+    # Code generation
+    print(enhanced_ai.generate_code("Create a Python function that calculates the factorial of a number"))
+
+    # Debugging code
+    print(enhanced_ai.debug_code("def factorial(n): return n * factorial(n-1)"))
+
+    # Visual Question Answering
+    print(enhanced_ai.answer_image_question(image, "What color is the car?"))
